@@ -1,48 +1,84 @@
 /* Design tokens — 唯一色彩/版式来源，组件内禁止散落随机 hex。
-   详见 docs/DECISIONS_LOCKED.md V3.0（Neubrutalism 视觉覆盖）。
-
-   野兽派的四条硬规则：
-   1. 零圆角。没有 16/24/999，所有角是直角。
-   2. 边框是结构，不是装饰。完整边框 3px 纯黑，分隔线 2px 纯黑。
-   3. 阴影无模糊。硬偏移块阴影（x y 0），永远不用半透明弥散阴影。
-   4. 颜色是信号，不是渐变。米白纸 / 纯黑结构 / 橙（主）/ 电蓝（链接）/ 亮黄（标签）。 */
+   详见 docs/DECISIONS_LOCKED.md V4.0（ATLANTIS.OS 双主题工程图纸系统）。 */
 
 :root {
-  --bg: #fbf7ec;
-  --bg-deep: #ece4d2;
+  /* Swiss Archive Light Paper（浅色模式：档案白纸） */
+  --bg: #f7f6f2;
+  --bg-deep: #efeee9;
   --surface: #ffffff;
-  --surface-muted: #f1e9d8;
-  --ink: #0a0a0a;
-  --ink-secondary: #242424;
-  --brand: #0a0a0a;
-  --accent: #2a2aff;
-  --steel: #6f6a5f;
-  --signal: #ff4d00;
-  --signal-ink: #c93a00;
-  --sticker: #ffd60a;
-  --line: #0a0a0a;
+  --surface-muted: #efeee9;
+  --ink: #101826;
+  --ink-secondary: #556173;
+  --brand: #0891b2;
+  --accent: #22d3ee;
+  --steel: #64748b;
+  --signal: #f59e0b;
+  --signal-ink: #d97706;
+  --sticker: #22d3ee;
+  --line: #dcdde2;
 
-  /* 结构：完整边框 3px，分隔线 2px */
-  --bw: 3px;
-  --bw-thin: 2px;
-  --hairline: 2px;
+  /* 5 AI Agent Signature Colors */
+  --agent-arch: #22d3ee;
+  --agent-hw: #f59e0b;
+  --agent-plc: #10b981;
+  --agent-ux: #a78bfa;
+  --agent-owner: #fb7185;
 
-  --radius-card: 0px;
-  --radius-media: 0px;
-  --radius-pill: 0px;
+  /* Blueprint Grid Tokens */
+  --grid-dot: rgba(16, 24, 38, 0.11);
+  --grid-line-x: rgba(16, 24, 38, 0.035);
+  --grid-line-y: rgba(16, 24, 38, 0.035);
+  --header-bg: rgba(247, 246, 242, 0.86);
+  --surface-glass: rgba(255, 255, 255, 0.94);
 
-  --max-content: 1296px;
-  --page-gutter: clamp(20px, 5vw, 72px);
-  --section-space: clamp(64px, 8vw, 96px);
+  /* 结构尺寸 */
+  --bw: 1px;
+  --bw-thin: 1px;
+  --hairline: 1px;
 
-  /* 硬阴影：x y 0，无模糊、无颜色透明 */
-  --shadow-sm: 3px 3px 0 var(--ink);
-  --shadow-card: 6px 6px 0 var(--ink);
-  --shadow-media: 10px 10px 0 var(--ink);
-  --shadow-lift: 9px 9px 0 var(--ink);
+  --radius-card: 12px;
+  --radius-media: 12px;
+  --radius-pill: 9999px;
 
-  /* 动效：全站唯一缓动曲线，硬切入，禁止组件内另写 cubic-bezier */
-  --lab-ease: cubic-bezier(0.2, 0, 0, 1);
-  --duration-ui: 140ms;
-  --duration-move: 220ms;
+  --max-content: 1280px;
+  --page-gutter: clamp(16px, 4vw, 32px);
+  --section-space: clamp(56px, 7vw, 72px);
+
+  /* 精致冷色阴影 */
+  --shadow-sm: 0 2px 8px rgba(10, 22, 38, 0.06);
+  --shadow-card: 0 8px 24px rgba(10, 22, 38, 0.08);
+  --shadow-media: 0 18px 40px rgba(10, 22, 38, 0.14);
+  --shadow-lift: 0 12px 28px rgba(8, 145, 178, 0.14);
+
+  --lab-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 180ms;
+  --duration-move: 280ms;
+}
+
+html.dark {
+  /* Atlantis Blueprint Dark（默认深色模式：深海蓝图） */
+  --bg: #040c16;
+  --bg-deep: #020712;
+  --surface: #0a1626;
+  --surface-muted: #102136;
+  --ink: #eaf4ff;
+  --ink-secondary: #8aa4bf;
+  --brand: #22d3ee;
+  --accent: #22d3ee;
+  --steel: #6e88a6;
+  --signal: #f59e0b;
+  --signal-ink: #fbbf24;
+  --sticker: #22d3ee;
+  --line: #19324d;
+
+  --grid-dot: rgba(34, 211, 238, 0.14);
+  --grid-line-x: rgba(34, 211, 238, 0.045);
+  --grid-line-y: rgba(245, 158, 11, 0.03);
+  --header-bg: rgba(4, 12, 22, 0.85);
+  --surface-glass: rgba(10, 22, 38, 0.9);
+
+  --shadow-sm: 0 2px 10px rgba(2, 7, 18, 0.35);
+  --shadow-card: 0 10px 30px rgba(2, 7, 18, 0.45);
+  --shadow-media: 0 20px 50px rgba(2, 7, 18, 0.65);
+  --shadow-lift: 0 12px 32px rgba(34, 211, 238, 0.16);
 }

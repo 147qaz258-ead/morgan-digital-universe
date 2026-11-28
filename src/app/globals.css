@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-deep: var(--bg-deep);
@@ -14,16 +16,22 @@
   --color-signal-bright: var(--signal);
   --color-sticker: var(--sticker);
   --color-line: var(--line);
-  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-archivo), "Arial Black", Impact, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --color-cyan: var(--atlantis-cyan, #22d3ee);
+  --color-orichalcum: var(--signal);
+  --color-agent-arch: var(--agent-arch);
+  --color-agent-hw: var(--agent-hw);
+  --color-agent-plc: var(--agent-plc);
+  --color-agent-ux: var(--agent-ux);
+  --color-agent-owner: var(--agent-owner);
 
-  /* 类型阶梯：Tailwind 默认档位 + 两个项目必需档（微标签 / 流体大标题）。
-     站点内禁止再出现 text-[19px] 这类任意字号。 */
+  --font-sans: var(--font-grotesk), "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-grotesk), "PingFang SC", "Microsoft YaHei", sans-serif;
+
   --text-2xs: 0.75rem;
   --text-2xs--line-height: 1.333333;
-  --text-display: clamp(3.5rem, 6.6vw, 6.5rem);
-  --text-display--line-height: 0.88;
+  --text-display: clamp(2.25rem, 5vw, 3.75rem);
+  --text-display--line-height: 1.05;
 
   --ease-lab: var(--lab-ease);
 }
@@ -33,38 +41,25 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  /* Space Grotesk 的斜体轴缺失，禁止浏览器伪斜体 */
   font-synthesis-style: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
-/* 标题字体：只有 h1/h2 上 Archivo Black。h3 级别用正文粗体，
-   否则 300 字重的 Archivo 在 18–24px 会显得笨重。 */
-h1,
-h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.03em;
+/* 双主题工程图纸背景网格 (Atlantis Blueprint Dark / Swiss Archive Paper) */
+.blueprint-grid {
+  background-image:
+    radial-gradient(var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line-x) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-y) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
 }
 
-/* 中文由系统字体兜底（Archivo Black / Space Grotesk 无中文字形）。
-   中文标题必须显式加粗，并把行高从 0.9 拉回 1.04：
-   0.88 的英文行高会让中文两行粘在一起。 */
-html[lang="zh-CN"] h1,
-html[lang="zh-CN"] h2,
-html[lang="zh-CN"] .font-display {
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.08;
-}
-
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   text-wrap: balance;
 }
 
@@ -72,52 +67,172 @@ p {
   text-wrap: pretty;
 }
 
-.signal-webgl {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  touch-action: pan-y;
-  cursor: grab;
-  background: var(--surface);
+/* =========================================================================
+   3D 开场覆盖层、穿云水雾与虹膜光晕
+========================================================================= */
+.atlantis-intro {
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), visibility 900ms ease;
+}
+.atlantis-intro.intro-dissolved {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.signal-webgl:active { cursor: grabbing; }
-.signal-webgl canvas { display: block; width: 100%; height: 100%; }
-
-/* ------------------------------------------------------------------ *
- * 野兽派工具层
- * 这些类是「结构语言」的唯一出口：粗边、硬阴影、贴纸标签。
- * 组件里不要另写 border-radius / box-shadow。
- * ------------------------------------------------------------------ */
-
-.brut-box {
-  border: var(--bw) solid var(--ink);
-  background: var(--surface);
+.dive-mist-overlay {
+  background: radial-gradient(circle at 50% 48%,
+    rgba(125, 211, 252, 0.25) 0%,
+    rgba(34, 211, 238, 0.48) 38%,
+    rgba(6, 40, 68, 0.78) 76%,
+    rgba(2, 11, 22, 0.94) 100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
 }
 
-.brut-card {
-  border: var(--bw) solid var(--ink);
-  background: var(--surface);
+.underwater-vignette {
+  background: radial-gradient(circle at 50% 45%, transparent 32%, rgba(2, 11, 22, 0.72) 100%);
+  transition: background 600ms ease;
+}
+
+.portal-iris-flash {
+  background:
+    radial-gradient(circle at center,
+      rgba(235, 252, 255, 0.96) 0%,
+      rgba(34, 211, 238, 0.55) 26%,
+      rgba(245, 158, 11, 0.28) 52%,
+      rgba(4, 12, 22, 0) 76%);
+  opacity: 0;
+  transform: scale(0.18);
+  transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1050ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.portal-iris-flash.iris-bloom {
+  opacity: 1;
+  transform: scale(2.85);
+}
+
+.intro-hud-fade {
+  transition: opacity 600ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro-diving .intro-hud-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.stage-pill {
+  transition: all 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stage-pill.stage-active {
+  border-color: rgba(34, 211, 238, 0.75);
+  background: rgba(8, 47, 73, 0.85);
+  color: #ecfeff;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+}
+.stage-pill.stage-done {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: rgba(253, 230, 138, 0.9);
+}
+
+/* =========================================================================
+   多 AI Agent 实时拉框绘制节点状态机
+========================================================================= */
+[data-draw-agent] {
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-draw-agent].draw-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(6px) scale(0.99);
+}
+[data-draw-agent].draw-revealed {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1);
+}
+
+.agent-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+  z-index: 60;
+  transition: opacity 260ms ease;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.38; transform: scale(0.78); }
+}
+.pulse-dot {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+body.user-dragging {
+  user-select: none;
+  cursor: crosshair !important;
+}
+body.intro-locked {
+  overflow: hidden;
+}
+
+/* 兼容子页面沿用的布局工具类，风格已统一至深海蓝图 / 档案白纸 */
+.lab-page-shell {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.lab-section {
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--line);
+}
+
+.lab-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.333333;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.technical-rule {
+  border-top: 1px solid var(--line);
+}
+
+.media-window {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-media);
+  background: var(--surface-muted);
   box-shadow: var(--shadow-card);
 }
 
-.brut-lift {
-  transition:
-    transform var(--duration-ui) var(--lab-ease),
-    box-shadow var(--duration-ui) var(--lab-ease),
-    background-color var(--duration-ui) var(--lab-ease),
-    color var(--duration-ui) var(--lab-ease);
+.brut-box,
+.brut-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-sm);
 }
 
+.brut-lift {
+  transition: transform 200ms var(--lab-ease), border-color 200ms ease, box-shadow 200ms ease;
+}
 .brut-lift:hover,
 .brut-lift:focus-visible {
-  transform: translate(-3px, -3px);
+  transform: translateY(-2px);
+  border-color: var(--accent);
   box-shadow: var(--shadow-lift);
-}
-
-.brut-lift:active {
-  transform: translate(2px, 2px);
-  box-shadow: var(--shadow-sm);
 }
 
 .sticker {
@@ -125,54 +240,44 @@ p {
   max-width: 100%;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.55rem;
-  border: var(--bw-thin) solid var(--ink);
-  background: var(--sticker);
-  box-shadow: var(--shadow-sm);
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
   color: var(--ink);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
 }
-
 .sticker--signal {
-  background: var(--signal);
-  color: var(--ink);
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--signal-ink);
 }
-
 .sticker--ink {
-  background: var(--ink);
-  color: var(--sticker);
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--brand);
 }
-
 .sticker--paper {
   background: var(--surface);
   color: var(--ink);
 }
 
-/* 坐标纸：只在 hero / 空状态这类大面积留白里使用 */
-.grid-paper {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
 @layer components {
   .heading-1 {
-    @apply font-display text-5xl leading-[0.88] tracking-[-0.03em] text-balance md:text-6xl lg:text-7xl;
+    @apply font-display text-3xl leading-tight tracking-tight text-balance sm:text-5xl;
   }
   .heading-2 {
-    @apply font-display text-3xl leading-[0.92] tracking-[-0.025em] text-balance md:text-5xl;
+    @apply font-display text-2xl leading-tight tracking-tight text-balance sm:text-3xl;
   }
   .heading-3 {
-    @apply text-2xl font-bold leading-[1.05] tracking-tight text-balance md:text-3xl;
+    @apply text-xl font-bold leading-snug tracking-tight text-balance sm:text-2xl;
   }
   .title-4 {
     @apply text-sm font-bold;
@@ -184,215 +289,65 @@ p {
     @apply text-sm font-normal leading-relaxed text-pretty;
   }
   .button-md {
-    @apply text-base font-bold;
+    @apply text-sm font-semibold;
   }
   .caption-4 {
     @apply text-xs font-medium leading-relaxed;
   }
 }
 
-/* 边框宽度统一：完整边框 3px，分隔线 2px。
-   全站 85 处 border-line 靠这条规则一次性升级，组件里不用逐行改宽度。 */
-@layer utilities {
-  .border.border-line { border-width: var(--bw); }
-  .border-t.border-line { border-top-width: var(--bw-thin); }
-  .border-b.border-line { border-bottom-width: var(--bw-thin); }
-  .border-y.border-line { border-top-width: var(--bw-thin); border-bottom-width: var(--bw-thin); }
-  .border-l.border-line { border-left-width: var(--bw-thin); }
-  .border-r.border-line { border-right-width: var(--bw-thin); }
-
-  /* 圆角一律归零。兜底所有 rounded-* 档位，防止旧组件漏网。 */
-  .rounded-none,
-  .rounded-sm,
-  .rounded,
-  .rounded-md,
-  .rounded-lg,
-  .rounded-xl,
-  .rounded-2xl,
-  .rounded-3xl,
-  .rounded-full,
-  .rounded-\[8px\],
-  .rounded-\[16px\],
-  .rounded-\[24px\] {
-    border-radius: 0;
-  }
-}
-
-@keyframes hero-media-enter {
-  from { opacity: 0.82; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-media-enter {
-  animation: hero-media-enter 700ms 200ms var(--lab-ease) both;
-}
-
-a,
-button {
-  -webkit-tap-highlight-color: transparent;
-  transition-timing-function: var(--lab-ease);
-}
-
-.technical-rule {
-  border-top: var(--bw-thin) solid var(--line);
-}
-
-.lab-page-shell {
-  width: min(100%, 1440px);
-  margin-inline: auto;
-  padding-inline: var(--page-gutter);
-}
-
-.lab-section {
-  padding-block: var(--section-space);
-  border-top: var(--bw-thin) solid var(--line);
-}
-
-.lab-kicker {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  line-height: 1.333333;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.media-window {
-  position: relative;
-  overflow: hidden;
-  border: var(--bw) solid var(--line);
-  border-radius: var(--radius-media);
-  background: var(--surface-muted);
-  box-shadow: var(--shadow-media);
-}
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  [data-home-panel],
-  [data-home-identity] {
-    visibility: hidden;
-    opacity: 0;
-  }
-}
-
-::view-transition-group(.lab-media-morph) {
-  animation-duration: 260ms;
-  animation-timing-function: cubic-bezier(.2, 0, 0, 1);
-}
-
-::view-transition-image-pair(.lab-media-morph) {
-  isolation: isolate;
-}
-
-::view-transition-old(.lab-media-morph),
-::view-transition-new(.lab-media-morph) {
-  height: 100%;
-  object-fit: cover;
-}
-
 .project-signal-field {
   background-color: var(--surface-muted);
   background-image:
-    linear-gradient(color-mix(in srgb, var(--ink) 22%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--ink) 22%, transparent) 1px, transparent 1px);
-  background-size: 38px 38px, 38px 38px;
+    linear-gradient(var(--grid-line-x) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-x) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
 }
 
 .project-signal-route {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
+  stroke: var(--accent);
+  stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
 
 .project-signal-node {
-  fill: var(--ink);
+  fill: var(--ink-secondary);
 }
 
 .project-signal-node-active {
   fill: var(--signal);
   stroke: var(--ink);
-  stroke-width: 3;
+  stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
 
-/* 四角对位标：从 1px 细线改成 3px 黑块角 */
-.coordinate-corner::before,
-.coordinate-corner::after {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  content: "";
-  z-index: 2;
-}
-
-.coordinate-corner::before {
-  top: 0;
-  left: 0;
-  border-top: var(--bw) solid var(--ink);
-  border-left: var(--bw) solid var(--ink);
-}
-
-.coordinate-corner::after {
-  right: 0;
-  bottom: 0;
-  border-right: var(--bw) solid var(--ink);
-  border-bottom: var(--bw) solid var(--ink);
-}
-
 ::selection {
-  background: var(--sticker);
-  color: var(--ink);
+  background: rgba(34, 211, 238, 0.25);
+  color: var(--accent);
 }
 
-/* 焦点环：3px 黑 outline + 黄底圈，取代旧的柔和蓝色光晕。
-   首页 hero 与卡片叠在深色照片上时，黄色比深蓝更容易看见。 */
 :focus-visible {
-  outline: var(--bw) solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 0;
-  box-shadow: 0 0 0 6px var(--sticker);
 }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.25); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  [data-scroll-reveal] {
+  [data-draw-agent] {
     opacity: 1 !important;
     transform: none !important;
   }
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.15s !important;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 150ms !important;
-    animation-name: none !important;
-  }
-
-  .home-desktop-experience {
-    display: none !important;
-  }
-
-  .home-natural-experience {
-    display: block !important;
-  }
-
-  [data-home-film] {
-    height: auto !important;
-  }
-
-  .brut-lift:hover,
-  .brut-lift:focus-visible,
-  .brut-lift:active {
-    transform: none;
   }
 }

@@ -73,6 +73,21 @@ export const projectWallCovers: Record<string, WallCover> = {
     src: "/images/projects/touchsight/touchsight-01.webp",
     alt: { en: "Physical tactile display apparatus and articulated robot on a workshop bench.", zh: "工作台上的实体触觉显示装置与关节机器人。" },
   },
+  "wedding-robot": {
+    group: "physical", layout: "concept", surface: "dark", source: "concept",
+    src: "/images/origin-hardware-robotics-atmosphere-01.webp",
+    alt: { en: "Conceptual robotics visual representing the Galbot G1 wedding officiant project.", zh: "代表 Galbot G1 婚礼仪式主持机器人的概念视觉。" },
+  },
+  "siemens-plc-agent": {
+    group: "software", layout: "concept", surface: "dark", source: "concept",
+    src: "/images/origin-digital-intelligence-atmosphere-01.webp",
+    alt: { en: "Conceptual signal visual representing the Siemens PLC AI Agent workflow.", zh: "代表 Siemens PLC AI Agent 工作流的概念视觉。" },
+  },
+  "warehouse-digital-employee": {
+    group: "software", layout: "photo", surface: "light", source: "project",
+    src: "/images/projects/field-notes/field-notes-01.webp",
+    alt: { en: "ITEC 2026 event display where Warehouse Operations Digital Employee reached the finals.", zh: "仓储运营数字员工入围的 ITEC 2026 现场展陈环境。" },
+  },
 };
 
 const en = {

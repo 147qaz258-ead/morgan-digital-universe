@@ -3,7 +3,9 @@ import { archivoBlack, spaceGrotesk } from "@/lib/fonts";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { Nav } from "@/components/layout/Nav";
+import { AtlantisHeader } from "@/components/atlantis/AtlantisHeader";
+import { SubpageChrome } from "@/components/atlantis/SubpageChrome";
+import { THEME_STORAGE_KEY } from "@/components/atlantis/AtlantisBridge";
 import { Footer } from "@/components/layout/Footer";
 import { getProfile } from "@/content/profile";
 import { siteUrl } from "@/lib/site-url";
@@ -31,15 +33,15 @@ export async function generateMetadata({
     metadataBase: new URL(siteUrl),
     title: {
       default: home.title,
-      template: "%s — MORGAN / DIGITAL LAB",
+      template: "%s — WU JINHONG // ATLANTIS.OS",
     },
     description: home.description,
     alternates: {
       canonical: `/${locale}`,
-      languages: { en: "/en", "zh-CN": "/zh", "x-default": "/en" },
+      languages: { en: "/en", "zh-CN": "/zh", "x-default": "/zh" },
     },
     openGraph: {
-      title: "MORGAN / DIGITAL LAB",
+      title: "WU JINHONG // ATLANTIS.OS",
       description: profile.headline,
       type: "website",
       locale: localeMeta[locale].ogLocale,
@@ -51,7 +53,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: visualTokens.background,
+  themeColor: visualTokens.abyssBg,
 };
 
 export default async function RootLayout({
@@ -82,22 +84,30 @@ export default async function RootLayout({
     ],
   };
 
+  const themeBootScript = `try{var s=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(s==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}`;
+
   return (
-    <html lang={localeMeta[locale].htmlLang} data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${archivoBlack.variable} ${GeistMono.variable}`}>
-      <body>
+    <html
+      lang={localeMeta[locale].htmlLang}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`dark ${spaceGrotesk.variable} ${archivoBlack.variable} ${GeistMono.variable}`}
+    >
+      <body className="blueprint-grid overflow-x-hidden antialiased selection:bg-cyan-400/25 selection:text-cyan-400">
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border-[3px] focus:border-ink focus:bg-sticker focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:border focus:border-cyan-400 focus:bg-[var(--surface)] focus:px-4 focus:py-2 focus:text-[var(--ink)]"
         >
           {t.skipToContent}
         </a>
-        <Nav locale={locale} />
+        <AtlantisHeader locale={locale} />
         <main id="main">{children}</main>
-        <Footer locale={locale} />
+        <SubpageChrome locale={locale} footer={<Footer locale={locale} />} />
       </body>
     </html>
   );

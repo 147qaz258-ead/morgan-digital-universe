@@ -19,9 +19,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/", destination: "/en", permanent: false },
-      ...legacyRoutes.map((route) => ({ source: route, destination: `/en${route}`, permanent: false })),
-      { source: "/experiments/:slug", destination: "/en/experiments/:slug", permanent: false },
+      { source: "/", destination: "/zh", permanent: false },
+      ...legacyRoutes.map((route) => ({ source: route, destination: `/zh${route}`, permanent: false })),
+      { source: "/experiments/:slug", destination: "/zh/experiments/:slug", permanent: false },
     ];
   },
 };

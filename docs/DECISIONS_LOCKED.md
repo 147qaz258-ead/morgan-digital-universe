@@ -163,3 +163,12 @@
 - 页脚为全站唯一黑底区块，用于给纸张页面收边。
 - 后续如需调整，只允许在 `src/styles/tokens.css` 改值；组件内新增 hex、圆角或柔和阴影视为违规。
 
+## V4.0 ATLANTIS.OS 3D × Multi-Agent 视觉覆盖（2026-11-29）
+
+- 用户明确指定以 `code_artifact (1).html` 作为全站视觉与交互模板，迁移并替换 V3.0 野兽派结构规则与静态雕塑首页：
+  - **开场体验**：4 阶段递进 3D 运镜（01 太空轨道地球 → 02 穿云破浪潜入深海 → 03 亚特兰蒂斯圣城环绕 → 04 穿门抵达主页），地球与古城本体静止锚定，摄像机视角围绕巡航；支持拖拽旋转视角、滚轮/触控推拉进度、驻足暂停、阶段跳转与跳过/重播。
+  - **视觉系统**：双主题工程图纸体系——默认「深海蓝图（Atlantis Blueprint Dark：`#040c16` / `#0a1626` / `#22d3ee` / `#f59e0b`）」与「档案白纸（Swiss Archive Paper：`#f7f6f2` / `#ffffff` / `#101826`）」，搭配点阵工程网格（`.blueprint-grid`）、柔和圆角卡片（8px/12px）、毛玻璃遥测栏与 5 位 AI Agent 专属信号色。
+  - **核心交互**：多 AI Agent 实时拉框绘制画布（5 位 Agent 光标 + 滚动触发实时 SVG 标注 + 访客空白画布自由拖拽巡检）、Hero 交互式 3D 线框星盘徽章、项目分类筛选与 Spec Sheet 工程规格书弹窗（内嵌真实项目图片画廊与视频播放）、底部悬浮控制 Dock。
+  - **内容整合**：将原有 Next.js 仓库中的真实项目资料与 `public/images/projects/*`、`public/video/*` 实拍图/界面截图/CGI 短片全部整合进入统一项目矩阵与详情页，保持紧凑单页阅读长度与交互节奏；全部 13 个项目及 40 个开源仓库索引继续保留。
+  - **工程规范**：继续严格遵守 `pnpm check:content`、`pnpm typecheck`、`pnpm lint`、`pnpm build`；所有颜色常量收敛在 `src/styles/tokens.css` 与 `src/lib/visual-tokens.ts`，所有中文文案收敛在 `src/content/` 与 `src/i18n/`。
+

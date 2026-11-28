@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function PageContainer({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-[var(--page-gutter)]">
+    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
       {children}
     </div>
   );
@@ -16,7 +16,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section className={`py-20 md:py-24 lg:py-[var(--section-space)] ${className}`}>{children}</section>
+    <section className={`py-14 md:py-16 ${className}`}>{children}</section>
   );
 }
 
