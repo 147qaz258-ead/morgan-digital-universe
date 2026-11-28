@@ -59,3 +59,5 @@ export const visualTokens = {
   goldStop2: "#c99036",
   goldStop3: "#ffe099",
 } as const;
+
+export const ATLANTIS_THEME_STORAGE_KEY = "wjh_atlantis_theme";

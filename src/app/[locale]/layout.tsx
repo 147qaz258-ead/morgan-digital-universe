@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { AtlantisHeader } from "@/components/atlantis/AtlantisHeader";
 import { SubpageChrome } from "@/components/atlantis/SubpageChrome";
-import { THEME_STORAGE_KEY } from "@/components/atlantis/AtlantisBridge";
+import { ATLANTIS_THEME_STORAGE_KEY } from "@/lib/visual-tokens";
 import { Footer } from "@/components/layout/Footer";
 import { getProfile } from "@/content/profile";
 import { siteUrl } from "@/lib/site-url";
@@ -84,7 +84,7 @@ export default async function RootLayout({
     ],
   };
 
-  const themeBootScript = `try{var s=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(s==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}`;
+  const themeBootScript = `try{var s=localStorage.getItem(${JSON.stringify(ATLANTIS_THEME_STORAGE_KEY)});if(s==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}`;
 
   return (
     <html

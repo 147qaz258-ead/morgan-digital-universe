@@ -1,5 +1,7 @@
 "use client";
 
+import { ATLANTIS_THEME_STORAGE_KEY } from "@/lib/visual-tokens";
+
 export const ATLANTIS_EVENTS = {
   wakeAgents: "atlantis:wake-agents",
   replayIntro: "atlantis:replay-intro",
@@ -14,7 +16,7 @@ export const ATLANTIS_EVENTS = {
   themeChanged: "atlantis:theme-changed",
 } as const;
 
-export const THEME_STORAGE_KEY = "wjh_atlantis_theme";
+export const THEME_STORAGE_KEY = ATLANTIS_THEME_STORAGE_KEY;
 
 export function emitAtlantisEvent<T = unknown>(name: string, detail?: T) {
   if (typeof window === "undefined") return;
